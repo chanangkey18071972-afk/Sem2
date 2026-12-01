@@ -12,7 +12,7 @@ const App = () => {
     // respective setter function of the useState variable is called
 
     useEffect(() => {
-    //    setCount(count + 1) // DO NOT DO THIS 
+    //    setCount(count + 1) // DO NOT DO THIS
       document.title = `You clicked ${count} times, another count${count} times`
     }, [count, secondCount])
     
@@ -27,7 +27,9 @@ const App = () => {
                 Click me -
             </button>
             <br />
-            <button className="btn btn-primary ml-3" onClick={() => setCount(count * 2)}>
+            <button className="btn btn-primary ml-3" onClick={() => setCount(count * 2  
+                
+            )}>
                 Click me *
             </button>
             <br />
