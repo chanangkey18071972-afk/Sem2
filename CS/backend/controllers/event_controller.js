@@ -49,6 +49,8 @@ exports.createEvent = async (req, res) => {
         }
         const newEvent = new Event(req.body);
         await newEvent.save();
+        await newEvent.populate("venue");
+
         res.status(201).json(newEvent);
     } catch (err) {
         res.status(400).json({ error: err.message });
@@ -59,7 +61,6 @@ exports.updateEvent = async (req, res) => {
     try {
         const eventId = req.params.id;
         const event = await Event.findById(eventId);
-
         if (!event) {
             return res.status(404).json({ error: "Event not found" });
         }
@@ -70,9 +71,18 @@ exports.updateEvent = async (req, res) => {
         if (category !== undefined) event.category = category;
         if (date !== undefined) event.date = date;
         if (price !== undefined) event.price = price;
-        if (venueId !== undefined) event.venue = venueId;
 
+        if (venueId !== undefined) {
+            const existingVenue = await Venue.findById(venueId);
+            if (!existingVenue) {
+                return res.status(404).json({
+                    error: "Venue not found",
+                });
+            }
+            event.venue = venueId;
+        }
         await event.save();
+        await event.populate("venue");
         res.json(event);
     } catch (err) {
         res.status(400).json({ error: err.message });
@@ -83,18 +93,17 @@ exports.deleteEvent = async (req, res) => {
     try {
         const eventId = req.params.id;
         const event = await Event.findByIdAndDelete(eventId);
-
         if (!event) {
-            return res.status(404).json({ error: "event not found" });
+            return res.status(404).json({
+                error: "Event not found",
+            });
         }
         const existingEvent = await Event.find();
-
-        const response = {
+        res.json({
             message: "Event Deleted",
             deletedEvent: event,
             existingEvent: existingEvent,
-        };
-        res.json(response);
+        });
     } catch (err) {
         res.status(400).json({ error: err.message });
     }
