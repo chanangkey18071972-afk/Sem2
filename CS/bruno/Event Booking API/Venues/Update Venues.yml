@@ -1,0 +1,25 @@
+info:
+  name: "Update Venues "
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://localhost:3000/venues/6b349b666981c95eb21253ef
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Updated Test Venue",
+        "address": "456 New Street",
+        "city": "George Town",
+        "capacity": 800
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

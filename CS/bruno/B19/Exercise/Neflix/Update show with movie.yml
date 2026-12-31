@@ -1,0 +1,23 @@
+info:
+  name: Update show with movie
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: http://localhost:3000/shows/6b1f8fa01f9b5dbb1e9ea673
+  body:
+    type: json
+    data: |-
+      {
+        "title": "The Most Handsome Guy Is Alvin",
+        "creator": "Alvin"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

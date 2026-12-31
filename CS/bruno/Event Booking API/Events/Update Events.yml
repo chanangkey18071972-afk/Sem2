@@ -1,0 +1,28 @@
+info:
+  name: Update Events
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/event/6b34a8affc7b829f14328e4a
+  body:
+    type: json
+    data: |-
+      {
+          "_id": "6b336b78475d6f3b0276b5ba",
+          "title": "Hawker Food Fair",
+          "description": "Fifty stalls of Penang street food under one roof.",
+          "category": "Food",
+          "date": "2026-12-20T03:00:00.000Z",
+          "price": 150,
+          "venue": "6b34a8affc7b829f14328e45"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

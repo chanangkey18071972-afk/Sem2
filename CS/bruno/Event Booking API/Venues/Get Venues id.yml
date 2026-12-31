@@ -1,0 +1,19 @@
+info:
+  name: "Get Venues id "
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:3000/venues/6b3485f8017c6310353df252
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

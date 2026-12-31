@@ -1,0 +1,27 @@
+info:
+  name: Create Venues
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3000/venues/
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Test Venue",
+        "address": "123 Test Street",
+        "city": "Penang",
+        "capacity": 500
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM0YzRhNGJlODBiNmUyYzY2Y2Y2NmYiLCJpYXQiOjE3OTg2MjI4NjQsImV4cCI6MTc5ODcwOTI2NH0.vsR-r57kjl5dnxbkDxiUEbSvpiP-pzP8RaHCk6lqDEU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

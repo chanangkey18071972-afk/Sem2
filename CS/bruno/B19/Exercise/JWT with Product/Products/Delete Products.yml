@@ -1,0 +1,25 @@
+info:
+  name: "Delete Products "
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:3000/product/6b2b3f1a61c4bc0fb1130893
+  body:
+    type: json
+    data: |-
+      {
+        "price": 89.99,
+        "inStock": false
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjJiMmEzZTA4MjVlZDYxYmU5NjNlOTMiLCJpYXQiOjE3OTc5OTQ2NzgsImV4cCI6MTc5ODA4MTA3OH0.IsaJKg7jwWQFgTjR00Fyx-ZJwEwrQ7LB-T_AXzxLNTg
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

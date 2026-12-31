@@ -1,0 +1,27 @@
+info:
+  name: "Create Events "
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/event/
+  body:
+    type: json
+    data: |-
+      {
+          "title": "Test Event",
+          "description": "Testing invalid venue",
+          "category": "Music",
+          "date": "2027-03-15",
+          "price": 200,
+          "venue": "6b34a8affc7b829f14328e45"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

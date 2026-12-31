@@ -1,0 +1,29 @@
+info:
+  name: "Create Products "
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/product
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Product Name",
+        "description": "Product description",
+        "price": 99.99,
+        "category": "Electronics",
+        "inStock": true,
+        "imageUrl": "https://example.com/image.jpg"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjJiMmEzZTA4MjVlZDYxYmU5NjNlOTMiLCJpYXQiOjE3OTc5OTQ2NzgsImV4cCI6MTc5ODA4MTA3OH0.IsaJKg7jwWQFgTjR00Fyx-ZJwEwrQ7LB-T_AXzxLNTg
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
